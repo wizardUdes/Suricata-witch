@@ -1,0 +1,37 @@
+{
+  "port": 8080,
+  "eve_path": "/var/log/suricata/eve.json",
+  "config_path": "/etc/suricata/suricata.yaml",
+  "rule_path": "/etc/suricata/rules/",
+  "socket_path": "/var/run/suricata/suricata-command.socket",
+  "auth_token": "suricata-api-token",
+  "log_path": "./suricata-api.log",
+  "alert_cache_size": 1000,
+  "stat_interval": 60,
+  "restart_command": "./suricata.sh restart",
+  
+  "traffic_monitor": {
+    "enable": true,
+    "stat_interval": "30s",
+    "enable_dpdk": true,
+    "enable_normal": true,
+    "dpdk_socket_paths": [
+      "/var/run/dpdk/rte/dpdk_telemetry.v2",
+      "/tmp/dpdk_telemetry.v2",
+      "/run/dpdk/rte/dpdk_telemetry.v2"
+    ],
+    "exclude_devices": ["lo", "docker", "br-", "veth"],
+    "suricata_socket": "/var/run/suricata/suricata-command.socket"
+  },
+  
+  "node_registration": {
+    "enable": true,
+    "server_url": "http://192.168.47.143:8081",
+    "node_name": "",
+    "node_ip": "",
+    "heartbeat_interval": "30s",
+    "register_timeout": "60s",
+    "max_retries": 3,
+    "retry_interval": "10s"
+  }
+}

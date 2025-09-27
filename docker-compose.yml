@@ -1,0 +1,90 @@
+version: "3.9"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: netwatch-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-rootpass}
+      - MYSQL_DATABASE=${MYSQL_DATABASE:-netwatch}
+      - MYSQL_USER=${MYSQL_USER:-netwatch}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-netwatchpass}
+      - TZ=Asia/Shanghai
+    command: ["--default-authentication-plugin=mysql_native_password", "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./migration/00_init_schema.sql:/docker-entrypoint-initdb.d/00_init_schema.sql:ro
+      - ./migration/04_seed_data.sql:/docker-entrypoint-initdb.d/04_seed_data.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-rootpass}"]
+      interval: 20s
+      timeout: 5s
+      retries: 20
+    networks:
+      - netwatch
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.0
+    container_name: netwatch-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms${ES_MEM:-1g} -Xmx${ES_MEM:-1g}
+    ports:
+      - "${ES_PORT:-9200}:9200"
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9200/_cluster/health"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: netwatch-backend
+    depends_on:
+      mysql:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_healthy
+    environment:
+      - TZ=Asia/Shanghai
+      # 如使用鉴权，按需注入其他环境变量
+    volumes:
+      - ./backend/configs:/app/configs:ro
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+    networks:
+      - netwatch
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: netwatch-frontend
+    depends_on:
+      - backend
+    environment:
+      - TZ=Asia/Shanghai
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    networks:
+      - netwatch
+
+volumes:
+  es-data:
+  mysql-data:
+
+networks:
+  netwatch:
+    driver: bridge
+

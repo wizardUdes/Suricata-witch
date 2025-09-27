@@ -1,0 +1,8 @@
+[SURICATA-API] 2025/07/13 22:42:14 main_refactored.go:86: 流量监控已启动，模式: normal
+[SURICATA-API] 2025/07/13 22:42:14 main_refactored.go:93: Suricata API 服务启动，监听端口: 8080
+[SURICATA-API] 2025/07/13 22:42:14 main_refactored.go:97: 启动节点服务失败: 注册到服务器失败: 发送注册请求失败: Post "http://localhost:8081/api/nodes/register": dial tcp [::1]:8081: connect: connection refused
+[SURICATA-API] 2025/07/13 22:42:14 main_refactored.go:626: 开始监控告警文件
+[SURICATA-API] 2025/07/13 22:42:14 main_refactored.go:641: 开始收集统计数据，间隔: 60秒
+[SURICATA-API] 2025/07/13 22:42:14 main_refactored.go:110: 无法启动HTTP服务: listen tcp :8080: bind: address already in use
+[SURICATA-API] 2025/07/26 18:42:13 main_refactored.go:86: 流量监控已启动，模式: normal
+[SURICATA-API] 2025/07/26 18:42:13 main_refactored.go:93: Suricata API 服务启动，监听端口: 8080

@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go mod:*)",
+      "Bash(export:*)",
+      "Bash(/usr/local/go/bin/go:*)",
+      "Bash(go build:*)",
+      "Bash(timeout:*)",
+      "Bash(cat:*)",
+      "Bash(find:*)",
+      "Bash(sed:*)",
+      "Bash(curl:*)",
+      "Bash(chmod:*)",
+      "Bash(./scripts/init-admin.sh:*)",
+      "Bash(dos2unix:*)",
+      "Bash(ls:*)",
+      "Bash(mysql:*)"
+    ],
+    "deny": []
+  }
+}

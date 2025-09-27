@@ -1,0 +1,39 @@
+# 角色定义 - 用户名到角色的映射
+g, admin, admin
+g, operator, operator  
+g, viewer, viewer
+
+# 直接给admin用户权限（使用通配符）
+p, admin, /api/v1/*, *
+p, admin, /api/v1/alerts, *
+p, admin, /api/v1/alerts/*, *
+p, admin, /api/v1/dashboard/*, *
+
+# 管理员权限 - admin角色可以访问所有API
+p, admin, /api/v1/*, *
+
+# 操作员权限
+p, operator, /api/v1/alerts/*, GET
+p, operator, /api/v1/alerts/*, POST
+p, operator, /api/v1/alerts/*, PUT
+p, operator, /api/v1/rules/*, GET
+p, operator, /api/v1/rules/*, POST
+p, operator, /api/v1/rules/*, PUT
+p, operator, /api/v1/nodes/*, GET
+p, operator, /api/v1/nodes/*, POST
+p, operator, /api/v1/nodes/*, PUT
+p, operator, /api/v1/whitelist/*, GET
+p, operator, /api/v1/whitelist/*, POST
+p, operator, /api/v1/whitelist/*, PUT
+p, operator, /api/v1/dashboard/*, GET
+p, operator, /api/v1/analysis/*, GET
+p, operator, /api/v1/analysis/*, POST
+p, operator, /api/v1/threat-intel/*, GET
+
+# 查看者权限
+p, viewer, /api/v1/alerts/*, GET
+p, viewer, /api/v1/rules/*, GET
+p, viewer, /api/v1/nodes/*, GET
+p, viewer, /api/v1/dashboard/*, GET
+p, viewer, /api/v1/analysis/*, GET
+p, viewer, /api/v1/threat-intel/*, GET

@@ -1,0 +1,142 @@
+server:
+  port: 8080
+  mode: debug  # debug, release
+  read_timeout: 60
+  write_timeout: 60
+  cors:
+    allow_origins: ["*"]
+    allow_methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+    allow_headers: ["*"]
+    allow_credentials: true
+    max_age: 86400
+
+database:
+  driver: mysql
+  host: localhost
+  port: 3306
+  database: netwatch
+  username: root
+  password: ""
+  max_open_conns: 100
+  max_idle_conns: 10
+  conn_max_lifetime: 3600
+
+redis:
+  host: localhost
+  port: 6379
+  password: ""
+  db: 0
+  pool_size: 10
+
+elasticsearch:
+  addresses:
+    - "http://192.168.47.129:9200"
+  username: "elastic"
+  password: "changeme"
+  index: "suricata_alert*"
+
+jwt:
+  secret: "netwatch-jwt-secret-key-2024"
+  issuer: "netwatch"
+  expire_time: "24h"
+
+log:
+  level: info  # debug, info, warn, error
+  format: json  # json, text
+  output: stdout  # stdout, stderr, file
+
+rbac:
+  # model_path: "../configs/rbac_model.conf"
+  # policy_path: "../configs/rbac_policy.csv"
+  model_path: "/root/netwatch/backend/configs/rbac_model.conf"
+  policy_path: "/root/netwatch/backend/configs/rbac_policy.csv"
+
+ai:
+  provider: openai  # openai, azure, local
+  api_key: ""
+  endpoint: ""
+  model: "gpt-3.5-turbo"
+  max_tokens: 1000
+  temperature: 0.7
+  timeout: "30s"
+  batch_size: 10
+  retry_attempts: 3
+  custom_prompts:
+    alert_analysis: "分析以下网络安全告警，提供威胁等级、攻击类型和建议措施："
+    threat_summary: "总结以下威胁情报信息："
+    anomaly_detection: "基于历史数据分析异常行为："
+
+threat_intel:
+  update_interval: "24h"
+  cache_size: 10000
+  timeout: "30s"
+  sources:
+    - name: "VirusTotal"
+      type: "api"
+      url: "https://www.virustotal.com/vtapi/v2/"
+      api_key: ""
+      enabled: false
+      priority: 1
+    - name: "AbuseIPDB"
+      type: "api"
+      url: "https://api.abuseipdb.com/api/v2/"
+      api_key: ""
+      enabled: false
+      priority: 2
+    - name: "AlienVault OTX"
+      type: "otx"
+      url: "https://otx.alienvault.com/api/v1/"
+      api_key: "7451fa95d5a29d120f06fdba98eb5fa7612f924ddda000d12a962a6504237bd2"
+      enabled: true
+      priority: 3
+
+ml:
+  model_path: "./models"
+  training_data: "./data/training"
+  algorithm: "isolation_forest"  # isolation_forest, one_class_svm, local_outlier_factor
+  update_interval: "1h"
+  threshold: 0.8
+  window_size: 100
+  features:
+    - "src_ip"
+    - "dest_ip"
+    - "src_port"
+    - "dest_port"
+    - "protocol"
+    - "packet_size"
+    - "flow_duration"
+
+websocket:
+  read_buffer_size: 1024
+  write_buffer_size: 1024
+  ping_period: "54s"
+  pong_wait: "60s"
+  write_wait: "10s"
+
+monitoring:
+  metrics_enabled: true
+  tracing_enabled: false
+  health_check: "30s"
+  alert_threshold: 100
+
+nodes:
+  default_auth_token: "suricata-api-token"  # 与suricata-api通信的认证令牌
+  request_timeout: 30s  # 请求超时时间
+  max_retries: 3        # 最大重试次数
+  retry_interval: 5s    # 重试间隔
+  random_delay: false  # 是否添加随机延迟模拟真实环境
+  log_mock: false  # 是否记录模拟数据使用日志
+
+response:
+  enabled: true                    # 是否启用自动响应
+  max_concurrent_executions: 10    # 最大并发执行数
+  execution_timeout: "5m"          # 单次响应执行超时时间
+  rate_limit:
+    window: "10m"                  # 频率限制时间窗口
+    max_executions: 5              # 时间窗口内最大执行次数
+  default_actions:
+    block_ip_timeout: 60           # 默认IP阻断超时时间(分钟)
+    whitelist_timeout: 1440        # 默认白名单超时时间(分钟，24小时)
+  audit:
+    retention_days: 30             # 审计日志保留天数
+    enable_statistics: true        # 是否启用统计功能

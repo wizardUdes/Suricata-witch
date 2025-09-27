@@ -1,0 +1,12 @@
+{
+  "port": 8080,
+  "eve_path": "/var/log/suricata/eve.json",
+  "config_path": "/etc/suricata/suricata.yaml",
+  "rule_path": "/etc/suricata/rules/",
+  "socket_path": "/var/run/suricata/suricata-command.socket",
+  "auth_token": "suricata-api-token",
+  "log_path": "./suricata-api.log",
+  "alert_cache_size": 1000,
+  "stat_interval": 60,
+  "restart_command": "./suricata.sh restart"
+}
